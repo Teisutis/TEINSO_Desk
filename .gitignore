@@ -60,3 +60,21 @@ flutter/web/
 /third_party/libdrmtap/
 # Local git worktrees
 .worktrees/
+
+# Rust build files
+target/
+**/target/
+
+# IDE temporary files
+.vs/
+.idea/
+*.user
+
+# Temporary files
+*.log
+*.tmp
+
+# Sensitive local configuration
+.env
+.env.local
+

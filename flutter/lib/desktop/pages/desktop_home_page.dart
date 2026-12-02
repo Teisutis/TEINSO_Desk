@@ -86,9 +86,34 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           child: loadPowered(context),
         ),
       Align(
-        alignment: Alignment.center,
-        child: loadLogo(),
-      ),
+  alignment: Alignment.center,
+  child: isIncomingOnly
+      ? Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              'assets/teinso_app.png',
+              width: 190,
+              height: 100,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'TEINSO Desk Support',
+              style: TextStyle(
+                fontSize: 21,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Remote Support',
+              style: TextStyle(fontSize: 13),
+            ),
+          ],
+        )
+      : loadLogo(),
+),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
       if (!isOutgoingOnly) buildPasswordBoard(context),
@@ -446,7 +471,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       final isToUpdate = (isWindows || isMacOS) && bind.mainIsInstalled();
       String btnText = isToUpdate ? 'Update' : 'Download';
       GestureTapCallback onPressed = () async {
-        final Uri url = Uri.parse('https://rustdesk.com/download');
+        final Uri url = Uri.parse('https://versatilis.lt/teinso');
         await launchUrl(url);
       };
       if (isToUpdate) {
@@ -462,7 +487,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           closeButton: true,
           help: isToUpdate ? 'Changelog' : null,
           link: isToUpdate
-              ? 'https://github.com/rustdesk/rustdesk/releases/tag/${bind.mainGetNewVersion()}'
+              ? 'https://versatilis.lt/teinso'
               : null);
     }
     if (systemError.isNotEmpty) {

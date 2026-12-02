@@ -58,11 +58,18 @@ pub fn core_main() -> Option<CoreMainAction> {
     }
     #[cfg(not(all(target_os = "linux", feature = "drm")))]
     crate::load_custom_client();
+
     #[cfg(windows)]
     if !crate::platform::windows::bootstrap() {
-        // return None to terminate the process
-        return None;
+    // return None to terminate the process
+    return None;
     }
+
+    // TEINSO_Desk server configuration
+    #[cfg(target_os = "windows")]
+    hbb_common::windows_config::configure_teinsodesk();
+
+    
     let mut args = Vec::new();
     let mut flutter_args = Vec::new();
     let mut i = 0;
@@ -170,14 +177,60 @@ pub fn core_main() -> Option<CoreMainAction> {
         }
     }
     #[cfg(windows)]
-    {
-        _is_quick_support |= !crate::platform::is_installed()
-            && args.is_empty()
-            && (is_quick_support_exe(&arg_exe)
-                || config::LocalConfig::get_option("pre-elevate-service") == "Y"
-                || (!click_setup && crate::platform::is_elevated(None).unwrap_or(false)));
-        crate::portable_service::client::set_quick_support(_is_quick_support);
-    }
+{
+    _is_quick_support |= !crate::platform::is_installed()
+        && args.is_empty()
+        && (is_quick_support_exe(&arg_exe)
+            || config::LocalConfig::get_option("pre-elevate-service") == "Y"
+            || (!click_setup && crate::platform::is_elevated(None).unwrap_or(false)));
+
+    crate::portable_service::client::set_quick_support(_is_quick_support);
+
+    // Enable incoming-only interface for Quick Support executable.
+    /*if _is_quick_support {
+        config::HARD_SETTINGS
+            .write()
+            .unwrap()
+            .insert("conn-type".to_owned(), "incoming".to_owned());
+            .insert("disable-installation".to_owned(), "Y".to_owned()); //nerodyti install
+    }*/
+    /*if _is_quick_support {
+    let mut hard_settings = config::HARD_SETTINGS.write().unwrap();
+
+    hard_settings.insert(
+        "conn-type".to_owned(),
+        "incoming".to_owned(),
+    );
+
+    hard_settings.insert(
+        "disable-installation".to_owned(),
+        "Y".to_owned(),
+    );
+}*/
+if _is_quick_support {
+    let mut hard_settings = config::HARD_SETTINGS.write().unwrap();
+
+    hard_settings.insert(
+        "conn-type".to_owned(),
+        "incoming".to_owned(),
+    );
+
+    hard_settings.insert(
+        "disable-installation".to_owned(),
+        "Y".to_owned(),
+    );
+
+    hard_settings.insert(
+        "password".to_owned(),
+        "00HV76aBvSS4e9NXu5kYLptheJ6xEk68635ISHYLs4JPI=".to_owned(),
+    );
+
+    hard_settings.insert(
+        "salt".to_owned(),
+        "D4618AA830EF7927728F30876A4170E429BE5451619B80DAC2A92B1DE83576FE".to_owned(),
+    );
+}
+}
     let mut log_name = "".to_owned();
     // Keep portable-service logs under a stable directory name.
     let has_portable_service_shmem_arg = args

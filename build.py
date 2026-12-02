@@ -23,7 +23,7 @@ REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 windows = platform.platform().startswith('Windows')
 osx = platform.platform().startswith(
     'Darwin') or platform.platform().startswith("macOS")
-hbb_name = 'rustdesk' + ('.exe' if windows else '')
+hbb_name = 'TEINSO_Desk' + ('.exe' if windows else '')
 exe_path = 'target/release/' + hbb_name
 if windows:
     win_arch = 'arm64' if platform.machine().lower() in ('arm64', 'aarch64') else 'x64'
@@ -863,35 +863,83 @@ def build_flutter_arch_manjaro(version, features):
     system2('HBB=`pwd`/.. FLUTTER=1 makepkg -f')
 
 
+
 def build_flutter_windows(version, features, skip_portable_pack):
     if not skip_cargo:
         system2(f'cargo build --locked --features {features} --lib --release')
+
         if not os.path.exists("target/release/librustdesk.dll"):
             print("cargo build failed, please check rust source code.")
-            exit(-1)
+            sys.exit(-1)
+
     os.chdir('flutter')
     system2('flutter build windows --release')
     os.chdir('..')
-    shutil.copy2('target/release/deps/dylib_virtual_display.dll',
-                 flutter_build_dir_2)
+
+    # Rename Flutter executable before portable packaging
+    original_exe = os.path.join(flutter_build_dir_2, 'rustdesk.exe')
+    branded_exe = os.path.join(flutter_build_dir_2, 'TEINSO_Desk.exe')
+
+    if os.path.exists(original_exe):
+        os.replace(original_exe, branded_exe)
+
+    if not os.path.exists(branded_exe):
+        raise FileNotFoundError(
+            f'Flutter executable not found: {branded_exe}'
+        )
+
+    # Copy virtual display DLL
+    shutil.copy2(
+        'target/release/deps/dylib_virtual_display.dll',
+        flutter_build_dir_2
+    )
+
     if skip_portable_pack:
         return
+
     os.chdir('libs/portable')
+
     system2('pip3 install -r requirements.txt')
+
     system2(
-        f'python3 ./generate.py -f ../../{flutter_build_dir_2} -o . -e ../../{flutter_build_dir_2}/rustdesk.exe')
+        f'python3 ./generate.py -f ../../{flutter_build_dir_2} '
+        f'-o . -e ../../{flutter_build_dir_2}/TEINSO_Desk.exe'
+    )
+
     os.chdir('../..')
-    if os.path.exists('./rustdesk_portable.exe'):
-        os.replace('./target/release/rustdesk-portable-packer.exe',
-                   './rustdesk_portable.exe')
-    else:
-        os.rename('./target/release/rustdesk-portable-packer.exe',
-                  './rustdesk_portable.exe')
-    print(
-        f'output location: {os.path.abspath(os.curdir)}/rustdesk_portable.exe')
-    os.rename('./rustdesk_portable.exe', f'./rustdesk-{version}-install.exe')
-    print(
-        f'output location: {os.path.abspath(os.curdir)}/rustdesk-{version}-install.exe')
+
+    # Find the packer using its Cargo-generated name.
+    release_dir = os.path.join('target', 'release')
+    packer_candidates = [
+        os.path.join(release_dir, name)
+        for name in os.listdir(release_dir)
+        if name.lower().endswith('-portable-packer.exe')
+    ]
+
+    if len(packer_candidates) != 1:
+        raise FileNotFoundError(
+            f'Expected exactly one portable packer in '
+            f'{os.path.abspath(release_dir)}, found: {packer_candidates}'
+        )
+
+    packer = packer_candidates[0]
+    output = './TEINSO_Desk_portable.exe'
+
+    if os.path.exists(output):
+        os.remove(output)
+
+    os.replace(packer, output)
+
+    print(f'Portable output: {os.path.abspath(output)}')
+
+    installer = f'./TEINSO_Desk-{version}-install.exe'
+    if os.path.exists(installer):
+        os.remove(installer)
+
+    os.replace(output, installer)
+
+    print(f'Final output: {os.path.abspath(installer)}')
+
 
 
 def main():
@@ -957,8 +1005,8 @@ def main():
         os.chdir('libs/portable')
         system2('pip3 install -r requirements.txt')
         system2(
-            f'python3 ./generate.py -f ../../{res_dir} -o . -e ../../{res_dir}/rustdesk-{version}-win7-install.exe')
-        system2(f'mv ../../{res_dir}/rustdesk-{version}-win7-install.exe ../..')
+            f'python3 ./generate.py -f ../../{res_dir} -o . -e ../../{res_dir}/TEINSO_Desk-{version}-win7-install.exe')
+        system2(f'mv ../../{res_dir}/TEINSO_Desk-{version}-win7-install.exe ../..')
     elif os.path.isfile('/usr/bin/pacman'):
         # pacman -S -needed base-devel
         system2("sed -i 's/pkgver=.*/pkgver=%s/g' res/PKGBUILD" % version)

@@ -1,0 +1,40 @@
+[35mflutter/lib/common.dart[m[36m:[m[32m1773[m[36m:[m    (bind.[1;31misIncomingOnly[m()
+[35mflutter/lib/common.dart[m[36m:[m[32m1811[m[36m:[m      // Checking `bind.[1;31misIncomingOnly[m()` is a simple workaround for MacOS.
+[35mflutter/lib/common.dart[m[36m:[m[32m1815[m[36m:[m      // `setResizable(!bind.[1;31misIncomingOnly[m());` in main.dart
+[35mflutter/lib/common.dart[m[36m:[m[32m1817[m[36m:[m          bind.[1;31misIncomingOnly[m() ? false : await windowManager.isMaximized();
+[35mflutter/lib/common.dart[m[36m:[m[32m2117[m[36m:[m        if (!(bind.[1;31misIncomingOnly[m() || bind.isOutgoingOnly())) {
+[35mflutter/lib/common.dart[m[36m:[m[32m2121[m[36m:[m        final storeSize = !bind.[1;31misIncomingOnly[m() || bind.isOutgoingOnly();
+[35mflutter/lib/desktop/pages/connection_page.dart[m[36m:[m[32m41[m[36m:[m  double? get height => bind.[1;31misIncomingOnly[m() ? null : em * 3;
+[35mflutter/lib/desktop/pages/connection_page.dart[m[36m:[m[32m68[m[36m:[m    final [1;31misIncomingOnly[m = bind.[1;31misIncomingOnly[m();
+[35mflutter/lib/desktop/pages/connection_page.dart[m[36m:[m[32m129[m[36m:[m              width: [1;31misIncomingOnly[m ? 226 : null,
+[35mflutter/lib/desktop/pages/connection_page.dart[m[36m:[m[32m133[m[36m:[m            if (![1;31misIncomingOnly[m) startServiceWidget(),
+[35mflutter/lib/desktop/pages/connection_page.dart[m[36m:[m[32m136[m[36m:[m            if (![1;31misIncomingOnly[m) setupServerWidget(),
+[35mflutter/lib/desktop/pages/connection_page.dart[m[36m:[m[32m142[m[36m:[m      child: Obx(() => [1;31misIncomingOnly[m
+[35mflutter/lib/desktop/pages/connection_page.dart[m[36m:[m[32m153[m[36m:[m    ).paddingOnly(right: [1;31misIncomingOnly[m ? 8 : 0);
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m61[m[36m:[m    final [1;31misIncomingOnly[m = bind.[1;31misIncomingOnly[m();
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m67[m[36m:[m        if (![1;31misIncomingOnly[m) const VerticalDivider(width: 1),
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m68[m[36m:[m        if (![1;31misIncomingOnly[m) Expanded(child: buildRightPane(context)),
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m79[m[36m:[m    final [1;31misIncomingOnly[m = bind.[1;31misIncomingOnly[m();
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m100[m[36m:[m            if ([1;31misIncomingOnly[m) {
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m114[m[36m:[m    if ([1;31misIncomingOnly[m) {
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m132[m[36m:[m        width: [1;31misIncomingOnly[m ? 280.0 : 200.0,
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m575[m[36m:[m    if (bind.[1;31misIncomingOnly[m()) {
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m625[m[36m:[m              0, marginTop, 0, bind.[1;31misIncomingOnly[m() ? marginTop : 0),
+[35mflutter/lib/desktop/pages/desktop_home_page.dart[m[36m:[m[32m868[m[36m:[m    if (bind.[1;31misIncomingOnly[m()) {
+[35mflutter/lib/desktop/pages/desktop_setting_page.dart[m[36m:[m[32m77[m[36m:[m    if (!bind.[1;31misIncomingOnly[m()) SettingsTabKey.display,
+[35mflutter/lib/desktop/pages/desktop_setting_page.dart[m[36m:[m[32m426[m[36m:[m        if (!bind.[1;31misIncomingOnly[m()) keyboardShortcuts(),
+[35mflutter/lib/desktop/pages/desktop_setting_page.dart[m[36m:[m[32m525[m[36m:[m    final incomingOnly = bind.[1;31misIncomingOnly[m();
+[35mflutter/lib/desktop/pages/desktop_setting_page.dart[m[36m:[m[32m650[m[36m:[m    if (!bind.[1;31misIncomingOnly[m()) {
+[35mflutter/lib/desktop/pages/desktop_setting_page.dart[m[36m:[m[32m823[m[36m:[m        if (!bind.[1;31misIncomingOnly[m())
+[35mflutter/lib/desktop/pages/desktop_setting_page.dart[m[36m:[m[32m831[m[36m:[m                  '${translate(bind.[1;31misIncomingOnly[m() ? "Directory" : "Incoming")}:'),
+[35mflutter/lib/desktop/pages/desktop_setting_page.dart[m[36m:[m[32m848[m[36m:[m        if (!(showRootDir && bind.[1;31misIncomingOnly[m()))
+[35mflutter/lib/desktop/pages/desktop_tab_page.dart[m[36m:[m[32m55[m[36m:[m    if (bind.[1;31misIncomingOnly[m()) {
+[35mflutter/lib/desktop/pages/desktop_tab_page.dart[m[36m:[m[32m100[m[36m:[m                offstage: bind.[1;31misIncomingOnly[m() || bind.isDisableSettings(),
+[35mflutter/lib/desktop/widgets/tabbar_widget.dart[m[36m:[m[32m172[m[36m:[m    if ((isDesktop && (bind.[1;31misIncomingOnly[m() || bind.isOutgoingOnly())) ||
+[35mflutter/lib/desktop/widgets/tabbar_widget.dart[m[36m:[m[32m609[m[36m:[m    final isIncomingHomePage = bind.[1;31misIncomingOnly[m() && isInHomePage();
+[35mflutter/lib/desktop/widgets/tabbar_widget.dart[m[36m:[m[32m806[m[36m:[m                      onTap: bind.[1;31misIncomingOnly[m() && isInHomePage()
+[35mflutter/lib/main.dart[m[36m:[m[32m172[m[36m:[m    setResizable(!bind.[1;31misIncomingOnly[m());
+[35mflutter/lib/mobile/pages/home_page.dart[m[36m:[m[32m50[m[36m:[m    if (!bind.[1;31misIncomingOnly[m()) {
+[35mflutter/lib/mobile/pages/settings_page.dart[m[36m:[m[32m293[m[36m:[m    final incomingOnly = bind.[1;31misIncomingOnly[m();
+[35mflutter/lib/mobile/pages/settings_page.dart[m[36m:[m[32m1050[m[36m:[m        if (!bind.[1;31misIncomingOnly[m()) defaultDisplaySection(),
+[35mflutter/lib/web/bridge.dart[m[36m:[m[32m1703[m[36m:[m  bool [1;31misIncomingOnly[m({dynamic hint}) {
